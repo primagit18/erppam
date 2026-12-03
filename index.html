@@ -199,7 +199,7 @@ for(const i in pn){d.setPage(+i);const W=d.internal.pageSize.getWidth(),H=d.inte
 function expP(k){pdfRep([k],{nr:1,lr:2,pm:3}[k],rep(k).title+' '+Y+'.pdf')}
 function expAll(){pdfRep(['nr','lr','pm'],1,'Laporan Keuangan '+Y+'.pdf')}
 const _lap=PG.lap;PG.lap=()=>_lap().replace('<button class="g" onclick="expX(','<button class="g" onclick="expAll()">PDF semua (hal 1-3)</button><button class="g" onclick="expX(');
-const _pj=PG.pj;PG.pj=()=>'<div class="row"><a href="https://invoice-pam.netlify.app/" target="_blank" rel="noopener"><button>Buka Invoice PAM ↗</button></a></div>'+_pj();
+const _pj=PG.pj;PG.pj=()=>'<div class="row"><a href=" invoicepam.netlify.app" target="_blank" rel="noopener"><button>Buka Invoice PAM ↗</button></a></div>'+_pj();
 const _set=PG.set;PG.set=()=>_set()+`<div class="card"><b>Backup data</b><div class="row"><button onclick="backup()">Backup sekarang (unduh JSON)</button><label>Restore: <input type="file" accept=".json" onchange="restore(event)"></label></div></div>`;
 function tutup(){const t=$('tg').value;if(!t)return alert('Pilih akun modal (3xxx) tujuan');const L=[];let net=0;S.coa.filter(a=>tp(a.kode)>3).sort((a,b)=>a.kode.localeCompare(b.kode)).forEach(a=>{const v=act(a.kode,Y);if(!v)return;L.push({k:a.kode,d:v<0?-v:0,c:v>0?v:0});net-=v});
 if(!L.length)return alert('Belum ada transaksi pendapatan/biaya');L.push({k:t,d:net<0?-net:0,c:net>0?net:0});S.jr=S.jr.filter(j=>j.id!='TUTUP-'+Y);S.jr.push({id:'TUTUP-'+Y,no:'JT-'+Y,tutup:1,tgl:Y+'-12-31',ket:'Jurnal penutup laba/rugi '+Y,lines:L});save();go('jr')}
